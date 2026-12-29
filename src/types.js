@@ -30,6 +30,7 @@ export const CuoralMessageType = {
  * @property {string} [email] - Optional: User's email to pre-fill
  * @property {string} [firstName] - Optional: User's first name to pre-fill
  * @property {string} [lastName] - Optional: User's last name to pre-fill
+ * @property {string} [userToken] - Optional: Token your server signs with your Cuoral identity secret for a signed-in user. Shows their tickets and past chats.
  * @property {boolean} [debug] - Optional: Enable debug logging
  * @property {string} [widgetBaseUrl] - Optional: Custom widget URL (default: https://js.cuoral.com/mobile.html)
  * @property {boolean} [showFloatingButton] - Optional: Show floating chat button (default: true)
