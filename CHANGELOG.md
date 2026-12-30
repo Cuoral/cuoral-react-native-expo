@@ -2,6 +2,11 @@
 
 All notable changes to the Cuoral React Native Expo SDK will be documented in this file.
 
+## [1.3.0] - 2026-12-30
+
+### Added
+- `userToken` prop on `CuoralLauncher`. Pass a token your server signs with your Cuoral identity secret, and the chat shows the signed-in user's tickets and past chats. The token goes in the URL fragment of the chat page, so it is not sent with the page request. See "Signed-in Users" in the README.
+
 ## [1.1.2] - 2026-05-07
 
 ### 🧹 Production Cleanup Release
