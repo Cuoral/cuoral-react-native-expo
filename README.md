@@ -112,6 +112,7 @@ export default function App() {
 | `email` | `string` | `undefined` | Pre-fill user's email |
 | `firstName` | `string` | `undefined` | Pre-fill user's first name |
 | `lastName` | `string` | `undefined` | Pre-fill user's last name |
+| `userToken` | `string` | `undefined` | Token your server signs for a signed-in user. Shows their tickets and past chats |
 | `buttonColor` | `string` | `'#007AFF'` | Floating button background color |
 | `buttonPosition` | `string` | `'bottomRight'` | `'bottomRight'`, `'bottomLeft'`, `'topRight'`, `'topLeft'` |
 | `buttonSize` | `number` | `60` | Button diameter in pixels |
@@ -226,6 +227,29 @@ cuoralRef.current?.trackCustomEvent(
 | `error` | Custom error tracking |
 | `preferences` | Settings changes |
 | `media` | Video/audio playback |
+
+## 🔐 Signed-in Users
+
+Tickets, and past chats from other devices, show only to users your app has signed in. To prove a user is signed in:
+
+1. In the Cuoral dashboard, go to **Developer → Identity verification** and create your identity secret. Keep it on your server only.
+2. On your server, sign a short-lived token (HS256) with the user's email, using that secret:
+
+   ```js
+   const jwt = require('jsonwebtoken');
+   const userToken = jwt.sign({ email: user.email }, process.env.CUORAL_IDENTITY_SECRET, {
+     algorithm: 'HS256',
+     expiresIn: '1h',
+   });
+   ```
+
+3. Send the token to your app after sign-in and pass it with the same email:
+
+   ```jsx
+   <CuoralLauncher publicKey="your-public-key" email={user.email} userToken={userToken} />
+   ```
+
+On sign-out, stop passing `userToken` and call `clearSession()`. Without a valid token the chat still works, but the Tickets tab is hidden and past chats are limited to this device.
 
 ## 🔄 Session Management
 

@@ -36,6 +36,7 @@ const CuoralLauncher = forwardRef(({
   email,
   firstName,
   lastName,
+  userToken,
   debug = false,
   widgetBaseUrl = PRODUCTION_WIDGET_URL,
   showFloatingButton = true,
@@ -172,7 +173,7 @@ const CuoralLauncher = forwardRef(({
       const url = buildWidgetUrl();
       setWidgetUrl(url);
     }
-  }, [sessionId, publicKey, email, firstName, lastName]);
+  }, [sessionId, publicKey, email, firstName, lastName, userToken]);
 
   /**
    * Initialize or retrieve existing session
@@ -404,8 +405,11 @@ const CuoralLauncher = forwardRef(({
     if (email) params.set('email', email);
     if (firstName) params.set('first_name', firstName);
     if (lastName) params.set('last_name', lastName);
-    
-    return `${widgetBaseUrl}?${params.toString()}`;
+
+    // A signed-in user's token goes in the URL fragment, which never leaves the device.
+    const fragment = userToken ? `#user_token=${encodeURIComponent(userToken)}` : '';
+
+    return `${widgetBaseUrl}?${params.toString()}${fragment}`;
   };
 
   /**
